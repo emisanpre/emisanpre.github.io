@@ -1,0 +1,24 @@
+name: portfolio
+description: Portafolio personal de Emilio Santillana, construido con Jaspr.
+version: 0.0.1
+publish_to: none
+
+environment:
+  sdk: ^3.10.0
+
+dependencies:
+  # Jaspr 0.24 beta: the stable 0.23.x line doesn't resolve on Dart >= 3.14
+  # (jaspr_builder 0.23 needs analyzer ^12, build_web_compilers for 3.14 needs >= 13).
+  jaspr: ^0.24.0-beta.2
+  jaspr_router: ^0.10.0-beta.2
+
+dev_dependencies:
+  build_runner: ^2.16.2
+  build_web_compilers: ^4.10.0
+  jaspr_builder: ^0.24.0-beta.2
+  # CLI pinned per project: run it with `dart run jaspr_cli:jaspr <command>`.
+  jaspr_cli: ^0.24.0-beta.2
+  lints: ^5.1.1
+
+jaspr:
+  mode: static
