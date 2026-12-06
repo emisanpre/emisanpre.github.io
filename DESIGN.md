@@ -292,7 +292,13 @@ make keyboard navigation difficult.
 -   Dark theme is the visual signature and the default; on a first visit
     the system `prefers-color-scheme` is respected, and the visitor's
     explicit choice wins afterwards.
--   Provide a visible theme toggle.
+-   Provide a visible theme toggle. **Label convention: the button shows
+    the action, i.e. the theme it switches to**: `☀ Light` / `☀ Claro`
+    while the dark theme is active, `☾ Dark` / `☾ Oscuro` while the
+    light theme is active. Its accessible name is the full action
+    ("Switch to light theme" / "Cambiar a tema claro"). Because the
+    label changes with the state, it does not also use `aria-pressed`.
+    On phones the button is icon-only; the accessible name stays.
 -   Store theme tokens centrally.
 -   Persist user preference locally if feasible.
 -   Ensure the pixel-art / cyberpunk identity remains recognizable in

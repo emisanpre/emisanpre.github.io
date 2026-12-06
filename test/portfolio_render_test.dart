@@ -81,12 +81,31 @@ void main() {
     expect(siteScript, isNot(contains('</script')));
   });
 
-  test('theme toggle is an accessible toggle button', () async {
-    final html = await renderPage(loadJson(), locale: 'es');
-    expect(html, contains('data-theme-toggle'));
-    expect(html, contains('aria-pressed="false"'));
-    expect(html, contains('type="button"'));
-    expect(html, contains('Claro'));
+  test('theme toggle has action labels for both themes in each locale', () async {
+    final en = await renderPage(loadJson());
+    expect(en, contains('data-theme-toggle'));
+    expect(en, contains('type="button"'));
+    expect(en, isNot(contains('aria-pressed')));
+    for (final text in [
+      'theme-action-to-light',
+      'theme-action-to-dark',
+      '>Light<',
+      '>Dark<',
+      'Switch to light theme',
+      'Switch to dark theme',
+    ]) {
+      expect(en, contains(text));
+    }
+    final es = await renderPage(loadJson(), locale: 'es');
+    for (final text in ['>Claro<', '>Oscuro<', 'Cambiar a tema claro', 'Cambiar a tema oscuro']) {
+      expect(es, contains(text));
+    }
+  });
+
+  test('CSS shows the action matching the active theme', () async {
+    final html = await renderPage(loadJson());
+    expect(html, contains(':root[data-theme="light"] .theme-action-to-light'));
+    expect(html, contains(':root[data-theme="light"] .theme-action-to-dark'));
   });
 
   test('social preview tags use absolute URLs', () async {
