@@ -1,0 +1,229 @@
+{
+  "site": {
+    "brand": "EMILIO.EXE",
+    "url": "https://emisanpre.github.io",
+    "defaultLocale": "en",
+    "locales": ["en", "es"],
+    "tagline": {
+      "en": "Building digital experiences, one pixel at a time.",
+      "es": "Construyendo experiencias digitales, un píxel a la vez."
+    },
+    "seo": {
+      "title": {
+        "en": "Emilio Santillana | Portfolio",
+        "es": "Emilio Santillana | Portafolio"
+      },
+      "description": {
+        "en": "Personal portfolio of Emilio Santillana: projects, skills and experience.",
+        "es": "Portafolio personal de Emilio Santillana: proyectos, habilidades y experiencia."
+      }
+    }
+  },
+  "navigation": [
+    { "id": "about", "label": { "en": "About", "es": "Sobre mí" } },
+    { "id": "skills", "label": { "en": "Skills", "es": "Habilidades" } },
+    { "id": "projects", "label": { "en": "Projects", "es": "Proyectos" } },
+    { "id": "experience", "label": { "en": "Experience", "es": "Experiencia" } },
+    { "id": "education", "label": { "en": "Education", "es": "Educación" } },
+    { "id": "contact", "label": { "en": "Contact", "es": "Contacto" } }
+  ],
+  "hero": {
+    "eyebrow": {
+      "en": "WELCOME TO MY DIGITAL SPACE",
+      "es": "BIENVENIDO A MI ESPACIO DIGITAL"
+    },
+    "name": "Emilio Santillana",
+    "role": {
+      "en": "Flutter Developer",
+      "es": "Desarrollador Flutter"
+    },
+    "description": {
+      "en": "[Placeholder] Write a one- or two-sentence introduction about what you build.",
+      "es": "[Placeholder] Escribe una introducción de una o dos frases sobre lo que construyes."
+    },
+    "availability": {
+      "enabled": false,
+      "label": {
+        "en": "Available for opportunities",
+        "es": "Disponible para oportunidades"
+      }
+    },
+    "artwork": {
+      "src": "/images/hero-workstation.svg",
+      "alt": {
+        "en": "Pixel-art developer at a neon-lit workstation",
+        "es": "Desarrollador pixel art en una estación de trabajo iluminada con neón"
+      },
+      "width": 320,
+      "height": 320
+    },
+    "status": [
+      {
+        "label": { "en": "Class", "es": "Clase" },
+        "value": { "en": "Flutter Developer", "es": "Desarrollador Flutter" }
+      },
+      {
+        "label": { "en": "Base", "es": "Base" },
+        "value": "github.com/emisanpre"
+      }
+    ],
+    "primaryCta": {
+      "label": { "en": "View projects", "es": "Ver proyectos" },
+      "target": "projects"
+    },
+    "secondaryCta": {
+      "label": { "en": "Contact me", "es": "Contáctame" },
+      "target": "contact"
+    }
+  },
+  "about": {
+    "enabled": true,
+    "title": { "en": "About me", "es": "Sobre mí" },
+    "biography": {
+      "en": "[Placeholder] Write your real professional introduction here: what you do, what you care about and what you are looking for.\n\nA second paragraph is optional. Separate paragraphs with a blank line.",
+      "es": "[Placeholder] Escribe aquí tu presentación profesional real: a qué te dedicas, qué te importa y qué estás buscando.\n\nUn segundo párrafo es opcional. Separa los párrafos con una línea en blanco."
+    },
+    "facts": [
+      {
+        "label": { "en": "Role", "es": "Rol" },
+        "value": { "en": "Flutter Developer", "es": "Desarrollador Flutter" }
+      },
+      {
+        "label": { "en": "Location", "es": "Ubicación" },
+        "value": { "en": "[Placeholder] Your city", "es": "[Placeholder] Tu ciudad" }
+      },
+      {
+        "label": { "en": "Current focus", "es": "Enfoque actual" },
+        "value": { "en": "[Placeholder] What you are working on", "es": "[Placeholder] En qué estás trabajando" }
+      }
+    ]
+  },
+  "skills": {
+    "enabled": true,
+    "title": { "en": "Skill tree", "es": "Árbol de habilidades" },
+    "groups": [
+      {
+        "id": "mobile",
+        "title": { "en": "Mobile development", "es": "Desarrollo móvil" },
+        "skills": ["Flutter", "Dart"]
+      },
+      {
+        "id": "web",
+        "title": { "en": "Web", "es": "Web" },
+        "skills": ["Jaspr", "HTML", "CSS"]
+      },
+      {
+        "id": "tools",
+        "title": { "en": "Tools", "es": "Herramientas" },
+        "skills": ["Git", "GitHub Actions"]
+      }
+    ]
+  },
+  "projects": {
+    "enabled": true,
+    "title": { "en": "Selected projects", "es": "Proyectos destacados" },
+    "items": [
+      {
+        "id": "portfolio",
+        "featured": true,
+        "title": "emisanpre.github.io",
+        "category": { "en": "Website", "es": "Sitio web" },
+        "summary": {
+          "en": "This portfolio: a static site built with Jaspr whose content comes from a single JSON file.",
+          "es": "Este portafolio: un sitio estático hecho con Jaspr cuyo contenido sale de un único archivo JSON."
+        },
+        "role": { "en": "Design and development", "es": "Diseño y desarrollo" },
+        "technologies": ["Dart", "Jaspr", "GitHub Pages"],
+        "links": {
+          "repository": "https://github.com/emisanpre/emisanpre.github.io"
+        }
+      },
+      {
+        "id": "example-project-1",
+        "title": { "en": "Example project 1", "es": "Proyecto de ejemplo 1" },
+        "category": { "en": "Mobile application", "es": "Aplicación móvil" },
+        "summary": {
+          "en": "[Placeholder] One-sentence summary of the project.",
+          "es": "[Placeholder] Resumen de una frase del proyecto."
+        },
+        "description": {
+          "en": "[Placeholder] Describe the problem, the solution and your contribution.",
+          "es": "[Placeholder] Describe el problema, la solución y tu contribución."
+        },
+        "role": { "en": "[Placeholder] Your role", "es": "[Placeholder] Tu rol" },
+        "technologies": ["Flutter", "Dart"],
+        "highlights": [
+          { "en": "[Placeholder] Something concrete you shipped.", "es": "[Placeholder] Algo concreto que entregaste." }
+        ],
+        "period": "[Placeholder] 2025",
+        "links": {
+          "repository": "https://github.com/emisanpre"
+        }
+      },
+      {
+        "id": "example-project-2",
+        "title": { "en": "Example project 2", "es": "Proyecto de ejemplo 2" },
+        "summary": {
+          "en": "[Placeholder] Optional fields (image, demo, highlights) can be left out; the card adapts.",
+          "es": "[Placeholder] Los campos opcionales (imagen, demo, logros) se pueden omitir; la tarjeta se adapta."
+        },
+        "technologies": ["Dart"]
+      }
+    ]
+  },
+  "experience": {
+    "enabled": true,
+    "title": { "en": "Experience log", "es": "Registro de experiencia" },
+    "items": [
+      {
+        "id": "example-experience",
+        "organization": "[Placeholder] Company name",
+        "role": { "en": "[Placeholder] Your role", "es": "[Placeholder] Tu puesto" },
+        "type": { "en": "Full-time", "es": "Tiempo completo" },
+        "location": { "en": "Remote", "es": "Remoto" },
+        "startDate": "2025-01",
+        "current": true,
+        "description": {
+          "en": "[Placeholder] Describe your real responsibilities.",
+          "es": "[Placeholder] Describe tus responsabilidades reales."
+        },
+        "achievements": [
+          { "en": "[Placeholder] An achievement.", "es": "[Placeholder] Un logro." }
+        ],
+        "technologies": ["Flutter", "Dart"]
+      }
+    ]
+  },
+  "education": {
+    "enabled": true,
+    "title": { "en": "Education", "es": "Educación" },
+    "items": [
+      {
+        "id": "example-education",
+        "institution": "[Placeholder] Institution",
+        "qualification": { "en": "[Placeholder] Degree or certification", "es": "[Placeholder] Título o certificación" },
+        "startDate": "2020",
+        "endDate": "2024"
+      }
+    ]
+  },
+  "contact": {
+    "enabled": true,
+    "title": { "en": "Let's connect", "es": "Conectemos" },
+    "description": {
+      "en": "Have a project in mind or want to talk? Reach out.",
+      "es": "¿Tienes un proyecto en mente o quieres platicar? Escríbeme."
+    },
+    "email": "tu-email@ejemplo.com",
+    "socials": [
+      { "id": "github", "label": "GitHub", "url": "https://github.com/emisanpre" }
+    ]
+  },
+  "footer": {
+    "copyrightName": "Emilio Santillana",
+    "note": {
+      "en": "All systems operational.",
+      "es": "Todos los sistemas en línea."
+    }
+  }
+}
