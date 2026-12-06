@@ -77,6 +77,10 @@ List<StyleRule> get styles => [
   // Dark is the default/signature theme; `data-theme="light"` on <html> switches.
   css(':root').styles(raw: _dark),
   css(':root[data-theme="light"]').styles(raw: _light),
+  // Without JavaScript (no data-theme attribute), follow the system preference.
+  css.media(MediaQuery.screen(prefersColorScheme: .light), [
+    css(':root:not([data-theme])').styles(raw: _light),
+  ]),
   css('*, *::before, *::after').styles(boxSizing: .borderBox),
   css('html').styles(
     raw: {'scroll-behavior': 'smooth', 'scroll-padding-top': '5rem'},

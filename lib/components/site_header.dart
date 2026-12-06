@@ -35,11 +35,7 @@ class SiteHeader extends StatelessComponent {
         ),
         div(classes: 'header-controls', [
           if (portfolio.site.locales.length > 1) const LanguageSwitch(),
-          ThemeToggle(
-            label: scope.ui('toggleTheme'),
-            darkLabel: scope.ui('themeDark'),
-            lightLabel: scope.ui('themeLight'),
-          ),
+          const ThemeToggle(),
           if (navItems.isNotEmpty)
             details(classes: 'nav-mobile', [
               summary(classes: 'nav-mobile-button', [

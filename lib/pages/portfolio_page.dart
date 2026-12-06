@@ -27,9 +27,8 @@ class PortfolioPage extends StatelessComponent {
     final title = site.seoTitle.resolve(locale);
     final description = site.seoDescription.resolve(locale);
     final canonical = '${site.url}${site.pathFor(locale)}';
-    final ogImage = site.ogImage == null
-        ? null
-        : (site.ogImage!.startsWith('/') ? '${site.url}${site.ogImage}' : site.ogImage!);
+    final ogImage = site.ogImage == null ? null : site.absoluteUrl(site.ogImage!);
+    final ogImageAlt = site.ogImageAlt?.resolve(locale);
 
     // Sections render in this fixed order; each hides itself when disabled
     // or empty, and the decorative numbering follows what is visible.
@@ -55,9 +54,13 @@ class PortfolioPage extends StatelessComponent {
             'description': description,
             'theme-color': '#090914',
             'twitter:card': ogImage == null ? 'summary' : 'summary_large_image',
+            'twitter:title': title,
+            'twitter:description': description,
+            'twitter:image': ?ogImage,
+            'twitter:image:alt': ?(ogImage == null ? null : ogImageAlt),
           },
           children: [
-            script(content: themeBootScript),
+            script(content: siteScript),
             link(rel: 'canonical', href: canonical),
             for (final l in site.locales)
               link(rel: 'alternate', href: '${site.url}${site.pathFor(l)}', attributes: {'hreflang': l}),
@@ -72,7 +75,10 @@ class PortfolioPage extends StatelessComponent {
             meta(attributes: {'property': 'og:url', 'content': canonical}),
             meta(attributes: {'property': 'og:site_name', 'content': site.brand}),
             meta(attributes: {'property': 'og:locale', 'content': locale}),
-            if (ogImage != null) meta(attributes: {'property': 'og:image', 'content': ogImage}),
+            if (ogImage != null) ...[
+              meta(attributes: {'property': 'og:image', 'content': ogImage}),
+              if (ogImageAlt != null) meta(attributes: {'property': 'og:image:alt', 'content': ogImageAlt}),
+            ],
             link(rel: 'icon', href: '/favicon.ico'),
             link(rel: 'preconnect', href: 'https://fonts.googleapis.com'),
             link(rel: 'preconnect', href: 'https://fonts.gstatic.com', attributes: {'crossorigin': ''}),

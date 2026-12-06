@@ -37,13 +37,6 @@ import 'package:portfolio/sections/skills_section.dart' as _skills_section;
 /// }
 /// ```
 ServerOptions get defaultServerOptions => ServerOptions(
-  clientId: 'main.client.dart.js',
-  clients: {
-    _theme_toggle.ThemeToggle: ClientTarget<_theme_toggle.ThemeToggle>(
-      'theme_toggle',
-      params: __theme_toggleThemeToggle,
-    ),
-  },
   styles: () => [
     ..._theme.styles,
     ..._site_footer.SiteFooter.styles,
@@ -63,9 +56,3 @@ ServerOptions get defaultServerOptions => ServerOptions(
     ..._skills_section.SkillsSection.styles,
   ],
 );
-
-Map<String, Object?> __theme_toggleThemeToggle(_theme_toggle.ThemeToggle c) => {
-  'label': c.label,
-  'darkLabel': c.darkLabel,
-  'lightLabel': c.lightLabel,
-};

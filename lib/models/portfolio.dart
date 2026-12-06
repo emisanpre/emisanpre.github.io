@@ -86,6 +86,7 @@ class SiteConfig {
     required this.seoTitle,
     required this.seoDescription,
     this.ogImage,
+    this.ogImageAlt,
   });
 
   factory SiteConfig.fromJson(JsonReader r) {
@@ -101,6 +102,7 @@ class SiteConfig {
       seoTitle: seo.text('title'),
       seoDescription: seo.text('description'),
       ogImage: safeUrl(seo.optionalString('ogImage')),
+      ogImageAlt: seo.optionalText('ogImageAlt'),
     );
   }
 
@@ -117,7 +119,14 @@ class SiteConfig {
   final LocalizedText? tagline;
   final LocalizedText seoTitle;
   final LocalizedText seoDescription;
+
+  /// Social preview image (1200×630 recommended). Root-relative paths are
+  /// made absolute with [url] in the meta tags.
   final String? ogImage;
+  final LocalizedText? ogImageAlt;
+
+  /// Absolute URL for [path] (`/x` → `https://site/x`); absolute URLs as-is.
+  String absoluteUrl(String path) => path.startsWith('/') ? '$url$path' : path;
 
   /// Route path for [locale]: `/` for the default, `/<code>` for others.
   String routeFor(String locale) => locale == defaultLocale ? '/' : '/$locale';
@@ -148,8 +157,10 @@ class UiStrings {
     'skipToContent': const LocalizedText({'en': 'Skip to content', 'es': 'Saltar al contenido'}),
     'menu': const LocalizedText({'en': 'Menu', 'es': 'Menú'}),
     'mainNavigation': const LocalizedText({'en': 'Main navigation', 'es': 'Navegación principal'}),
-    'toggleTheme': const LocalizedText({'en': 'Toggle light/dark theme', 'es': 'Cambiar tema claro/oscuro'}),
-    'themeDark': const LocalizedText({'en': 'Dark', 'es': 'Oscuro'}),
+    'toggleTheme': const LocalizedText({
+      'en': 'Switch between light and dark theme',
+      'es': 'Cambiar entre tema claro y oscuro',
+    }),
     'themeLight': const LocalizedText({'en': 'Light', 'es': 'Claro'}),
     'language': const LocalizedText({'en': 'Language', 'es': 'Idioma'}),
     'present': const LocalizedText({'en': 'Present', 'es': 'Actualidad'}),
