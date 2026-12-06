@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:jaspr/server.dart';
+import 'package:portfolio/components/theme_toggle.dart';
 import 'package:portfolio/data/portfolio_loader.dart';
 import 'package:portfolio/main.server.options.dart';
 import 'package:portfolio/models/portfolio.dart';
@@ -70,5 +71,39 @@ void main() {
     final html = await renderPage(json);
     expect(html, isNot(contains('<script>alert(1)</script>')));
     expect(html, contains('&lt;script&gt;'));
+  });
+
+  test('ships no Jaspr client bundle, only the inline site script', () async {
+    final html = await renderPage(loadJson());
+    expect(html, isNot(contains('main.client.dart.js')));
+    expect(RegExp('<script').allMatches(html).length, 1);
+    expect(html, contains("localStorage.setItem(key, next)"));
+    expect(siteScript, isNot(contains('</script')));
+  });
+
+  test('theme toggle is an accessible toggle button', () async {
+    final html = await renderPage(loadJson(), locale: 'es');
+    expect(html, contains('data-theme-toggle'));
+    expect(html, contains('aria-pressed="false"'));
+    expect(html, contains('type="button"'));
+    expect(html, contains('Claro'));
+  });
+
+  test('social preview tags use absolute URLs', () async {
+    final html = await renderPage(loadJson());
+    const image = 'https://emisanpre.github.io/images/og-image.png';
+    expect(html, contains('property="og:image" content="$image"'));
+    expect(html, contains('name="twitter:image" content="$image"'));
+    expect(html, contains('name="twitter:card" content="summary_large_image"'));
+    expect(html, contains('property="og:image:alt"'));
+  });
+
+  test('without ogImage the card falls back to summary and no image tags', () async {
+    final json = loadJson();
+    ((json['site'] as Map)['seo'] as Map).remove('ogImage');
+    final html = await renderPage(json);
+    expect(html, contains('name="twitter:card" content="summary"'));
+    expect(html, isNot(contains('og:image')));
+    expect(html, isNot(contains('twitter:image')));
   });
 }
