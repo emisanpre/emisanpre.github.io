@@ -16,6 +16,11 @@
       "description": {
         "en": "Personal portfolio of Emilio Santillana: projects, skills and experience.",
         "es": "Portafolio personal de Emilio Santillana: proyectos, habilidades y experiencia."
+      },
+      "ogImage": "/images/og-image.png",
+      "ogImageAlt": {
+        "en": "EMILIO.EXE: Emilio Santillana's portfolio, with a pixel-art developer at a neon workstation",
+        "es": "EMILIO.EXE: portafolio de Emilio Santillana, con un desarrollador pixel art en una estación de neón"
       }
     }
   },
