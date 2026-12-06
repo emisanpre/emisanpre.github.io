@@ -1,48 +1,31 @@
-import 'package:jaspr/dom.dart';
 import 'package:jaspr/jaspr.dart';
 import 'package:jaspr_router/jaspr_router.dart';
 
-import 'pages/home.dart';
+import 'data/portfolio_loader.dart';
+import 'pages/portfolio_page.dart';
 
-/// Root component of the portfolio.
+/// Root component (server-only: it reads `content/portfolio.json`).
 ///
-/// With multi-page routing every route is pre-rendered to its own HTML file
-/// during `jaspr build`. Add new pages by adding a [Route] here.
+/// One pre-rendered route per locale: the default locale at `/` and every
+/// other locale at `/<code>` (e.g. `/es`). All routes render the same
+/// one-page portfolio from the same JSON.
 class App extends StatelessComponent {
   const App({super.key});
 
   @override
   Component build(BuildContext context) {
-    return div(classes: 'main', [
-      Router(
-        routes: [
+    // Read on each render so `jaspr serve` picks up JSON edits on refresh.
+    final portfolio = loadPortfolio();
+    final site = portfolio.site;
+    return Router(
+      routes: [
+        for (final locale in site.locales)
           Route(
-            path: '/',
-            title: 'Emilio Santillana | Portafolio',
-            builder: (context, state) => const Home(),
+            path: site.routeFor(locale),
+            title: site.seoTitle.resolve(locale),
+            builder: (context, state) => PortfolioPage(portfolio: portfolio, locale: locale),
           ),
-        ],
-      ),
-    ]);
+      ],
+    );
   }
-
-  @css
-  static List<StyleRule> get styles => [
-    css('.main', [
-      css('&').styles(
-        display: .flex,
-        minHeight: 100.vh,
-        flexDirection: .column,
-      ),
-      css('section').styles(
-        display: .flex,
-        flexDirection: .column,
-        justifyContent: .center,
-        alignItems: .center,
-        flex: Flex(grow: 1),
-        padding: .all(2.rem),
-        textAlign: .center,
-      ),
-    ]),
-  ];
 }

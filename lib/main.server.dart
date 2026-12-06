@@ -4,7 +4,6 @@
 /// To run code on the client, check the `main.client.dart` file.
 library;
 
-import 'package:jaspr/dom.dart';
 // Server-specific Jaspr import.
 import 'package:jaspr/server.dart';
 
@@ -20,19 +19,12 @@ void main() {
     options: defaultServerOptions,
   );
 
-  // Starts the app.
-  //
-  // [Document] renders the root document structure (<html>, <head> and <body>)
-  // with the provided parameters and components.
-  // [Document] renders <html>, <head> and <body>. Global styles live in
-  // constants/theme.dart.
+  // [Document] renders <html>, <head> and <body>. Title, `lang`, description
+  // and Open Graph tags are set per page from content/portfolio.json
+  // (see lib/pages/portfolio_page.dart). Global styles: lib/constants/theme.dart.
   runApp(
     Document(
-      title: 'Emilio Santillana | Portafolio',
-      lang: 'es',
-      head: [
-        meta(name: 'description', content: 'Portafolio de Emilio Santillana.'),
-      ],
+      viewport: 'width=device-width, initial-scale=1',
       body: const App(),
     ),
   );
