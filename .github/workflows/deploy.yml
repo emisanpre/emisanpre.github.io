@@ -3,6 +3,9 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  # Checks (analyze, test, build) also run on PRs to main; they never deploy.
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -10,10 +13,11 @@ permissions:
   pages: write
   id-token: write
 
-# Only one deploy at a time; let an in-progress deploy finish instead of cancelling it.
+# Deploys: one at a time, and an in-progress deploy finishes instead of being
+# cancelled. PR checks get their own group per PR so they never queue behind it.
 concurrency:
-  group: pages
-  cancel-in-progress: false
+  group: ${{ github.event_name == 'pull_request' && format('checks-{0}', github.ref) || 'pages' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
@@ -21,9 +25,6 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
-
-      - name: Setup Pages
-        uses: actions/configure-pages@v6
 
       - name: Setup Dart
         uses: dart-lang/setup-dart@v1
@@ -33,17 +34,36 @@ jobs:
       - name: Install dependencies
         run: dart pub get
 
+      # A failing check stops the job, so nothing is uploaded or deployed.
+      - name: Analyze
+        run: dart analyze
+
+      - name: Test
+        run: dart test
+
       # jaspr_cli is a pinned dev dependency, so CI uses the same CLI version as local dev.
       - name: Build Jaspr site
         run: dart run jaspr_cli:jaspr build --verbose
 
+      # build_runner copies package assets (test runners, DDC loaders, ~1.4 MB)
+      # into the output; the pages never reference them, so don't publish them.
+      - name: Remove unused build artifacts
+        run: rm -rf build/jaspr/packages build/jaspr/.dart_tool build/jaspr/.build.manifest
+
+      - name: Setup Pages
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/configure-pages@v6
+
       - name: Upload artifact
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v5
         with:
           path: build/jaspr
 
   deploy:
     needs: build
+    # Only main is ever deployed (a manual run on another branch only checks it).
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
