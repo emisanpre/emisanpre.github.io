@@ -289,7 +289,9 @@ make keyboard navigation difficult.
 ## 8. Theme behavior
 
 -   Support Light and Dark themes.
--   Dark theme is the visual signature and may be the initial default.
+-   Dark theme is the visual signature and the default; on a first visit
+    the system `prefers-color-scheme` is respected, and the visitor's
+    explicit choice wins afterwards.
 -   Provide a visible theme toggle.
 -   Store theme tokens centrally.
 -   Persist user preference locally if feasible.
